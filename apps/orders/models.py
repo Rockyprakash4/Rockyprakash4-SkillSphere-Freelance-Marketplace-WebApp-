@@ -118,4 +118,4 @@ class Milestone(models.Model):
         ordering = ["order_num", "created_at"]
 
     def __str__(self):
-        return f"Milestone #{self.order_num}: {self.title} (${self.amount})"
+        return f"Milestone #{self.order_num}: {self.title} (₹{self.amount})"

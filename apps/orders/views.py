@@ -193,14 +193,14 @@ def order_approve_view(request, order_id):
         Notification.objects.create(
             recipient=order.freelancer,
             title="Work Approved & Payment Released 🎉",
-            message=f"{request.user.get_display_name()} approved the work for '{order.title}'. ${order.freelancer_payout} has been released to your balance!",
+            message=f"{request.user.get_display_name()} approved the work for '{order.title}'. ₹{order.freelancer_payout} has been released to your balance!",
             link_url=f"/orders/{order.id}/",
             notification_type=Notification.NotificationType.ORDER_COMPLETED,
         )
 
         messages.success(
             request,
-            f"You have approved the deliverables! Order #{order.id} is complete and escrow payout of ${order.freelancer_payout} is released.",
+            f"You have approved the deliverables! Order #{order.id} is complete and escrow payout of ₹{order.freelancer_payout} is released.",
         )
         return redirect("reviews:create_review", order_id=order.id)
 
@@ -256,7 +256,7 @@ def order_create_from_service_view(request, service_id):
         Notification.objects.create(
             recipient=service.freelancer,
             title="New Service Order Received 🎉",
-            message=f"{request.user.get_display_name()} ordered your service '{service.title}'. Escrow of ${total_amount} is secured.",
+            message=f"{request.user.get_display_name()} ordered your service '{service.title}'. Escrow of ₹{total_amount} is secured.",
             link_url=f"/orders/{order.id}/",
             notification_type=Notification.NotificationType.SYSTEM,
         )
@@ -348,7 +348,7 @@ def milestone_approve_view(request, milestone_id):
         Notification.objects.create(
             recipient=order.freelancer,
             title="Milestone Approved! ✓",
-            message=f"{request.user.get_display_name()} approved Milestone '{milestone.title}' (${milestone.amount}).",
+            message=f"{request.user.get_display_name()} approved Milestone '{milestone.title}' (₹{milestone.amount}).",
             link_url=f"/orders/{order.id}/",
             notification_type=Notification.NotificationType.ORDER_COMPLETED,
         )

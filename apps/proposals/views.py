@@ -46,14 +46,14 @@ def proposal_submit_view(request, project_id):
             Notification.objects.create(
                 recipient=project.client,
                 title="New Proposal Received",
-                message=f"'{request.user.get_display_name()}' submitted a proposal of ${proposal.proposed_price} on '{project.title}'.",
+                message=f"'{request.user.get_display_name()}' submitted a proposal of ₹{proposal.proposed_price} on '{project.title}'.",
                 link_url=f"/projects/{project.id}/proposals/",
                 notification_type=Notification.NotificationType.PROPOSAL_RECEIVED,
             )
 
             messages.success(
                 request,
-                f"Your proposal for '${proposal.proposed_price}' has been successfully submitted to {project.client.get_display_name()}!",
+                f"Your proposal for '₹{proposal.proposed_price}' has been successfully submitted to {project.client.get_display_name()}!",
             )
             return redirect("marketplace:project_detail", project_id=project.id)
         else:
