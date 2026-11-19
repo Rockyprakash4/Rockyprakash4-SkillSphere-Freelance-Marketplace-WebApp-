@@ -48,7 +48,7 @@
             <div class="flex items-center justify-between pt-2">
                 <div>
                     <span class="text-[10px] text-slate-400 block uppercase font-bold">Price</span>
-                    <span class="text-base font-black text-slate-900">${{ item.service.price }}</span>
+                    <span class="text-base font-black text-slate-900">₹{{ item.service.price }}</span>
                 </div>
                 <a href="{% url 'marketplace:service_detail' service_id=item.service.id %}" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition-colors">
                     Order Now &rarr;

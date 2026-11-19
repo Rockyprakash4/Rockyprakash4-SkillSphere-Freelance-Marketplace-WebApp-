@@ -77,7 +77,7 @@
                 <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Transacted</span>
                 <i data-lucide="dollar-sign" class="w-4 h-4 text-teal-600"></i>
             </div>
-            <p class="text-2xl font-black text-slate-900 mt-2">${{ total_transacted|floatformat:2 }}</p>
+            <p class="text-2xl font-black text-slate-900 mt-2">₹{{ total_transacted|floatformat:2 }}</p>
             <span class="text-[11px] text-slate-500 mt-1 inline-block">Gross marketplace GMV</span>
         </div>
 
@@ -86,7 +86,7 @@
                 <span class="text-xs font-semibold uppercase tracking-wider text-emerald-800">Platform Fee</span>
                 <i data-lucide="trending-up" class="w-4 h-4 text-emerald-700"></i>
             </div>
-            <p class="text-2xl font-black text-emerald-900 mt-2">${{ total_commission|floatformat:2 }}</p>
+            <p class="text-2xl font-black text-emerald-900 mt-2">₹{{ total_commission|floatformat:2 }}</p>
             <span class="text-[11px] text-emerald-700 font-medium mt-1 inline-block">10% Platform Revenue</span>
         </div>
     </div>
@@ -171,7 +171,7 @@
                             <a href="{% url 'orders:order_detail' order_id=d.order.id %}" class="font-bold text-brand-600 hover:underline">
                                 Order #{{ d.order.id|slice:":8" }}
                             </a>
-                            <span class="block text-xs text-slate-500">${{ d.order.total_amount }}</span>
+                            <span class="block text-xs text-slate-500">₹{{ d.order.total_amount }}</span>
                         </td>
                         <td class="px-6 py-4 text-xs text-slate-700">
                             <strong>{{ d.raised_by.get_display_name }}</strong>
@@ -312,9 +312,9 @@
                             </a>
                         </td>
                         <td class="px-6 py-4 text-xs text-slate-700">{{ pay.payer.get_display_name }}</td>
-                        <td class="px-6 py-4 text-xs font-bold text-slate-900">${{ pay.amount }}</td>
-                        <td class="px-6 py-4 text-xs font-bold text-emerald-700 bg-emerald-50/50">+${{ pay.platform_fee }}</td>
-                        <td class="px-6 py-4 text-xs font-medium text-slate-800">${{ pay.net_payout }}</td>
+                        <td class="px-6 py-4 text-xs font-bold text-slate-900">₹{{ pay.amount }}</td>
+                        <td class="px-6 py-4 text-xs font-bold text-emerald-700 bg-emerald-50/50">+₹{{ pay.platform_fee }}</td>
+                        <td class="px-6 py-4 text-xs font-medium text-slate-800">₹{{ pay.net_payout }}</td>
                         <td class="px-6 py-4">
                             <span class="px-2 py-0.5 rounded-full text-xs font-semibold
                                 {% if pay.status == 'released' %}bg-emerald-100 text-emerald-800

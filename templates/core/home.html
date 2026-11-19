@@ -133,7 +133,7 @@
                     <div id="estimateResult" class="hidden pt-3 border-t border-white/10 text-xs">
                         <div class="flex justify-between items-center text-white">
                             <span>Estimated Budget:</span>
-                            <span class="font-extrabold text-amber-300 text-sm" id="resBudget">$400 - $700</span>
+                            <span class="font-extrabold text-amber-300 text-sm" id="resBudget">₹25,000 - ₹50,000</span>
                         </div>
                         <div class="flex justify-between items-center text-indigo-200 mt-1">
                             <span>Expected Delivery:</span>
@@ -186,7 +186,7 @@
                     </div>
 
                     <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-xs text-slate-500">Starting at <strong class="text-sm font-extrabold text-slate-900">${{ s.price }}</strong></span>
+                        <span class="text-xs text-slate-500">Starting at <strong class="text-sm font-extrabold text-slate-900">₹{{ s.price }}</strong></span>
                         <a href="{% url 'marketplace:service_detail' service_id=s.id %}" class="text-xs font-bold text-brand-600 hover:underline">
                             Details &rarr;
                         </a>
@@ -221,7 +221,7 @@
                             <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700">
                                 {{ project.category.name|default:"Software" }}
                             </span>
-                            <span class="text-lg font-bold text-slate-900">${{ project.budget }}</span>
+                            <span class="text-lg font-bold text-slate-900">₹{{ project.budget }}</span>
                         </div>
 
                         <h3 class="text-base font-bold text-slate-900 leading-snug line-clamp-2 hover:text-brand-600 transition-colors">
@@ -313,7 +313,7 @@ function calculateAIEstimate() {
     fetch(`/api/ai/estimate-budget/?category=${encodeURIComponent(cat)}&complexity=${encodeURIComponent(comp)}&skills=${encodeURIComponent(skills)}`)
         .then(res => res.json())
         .then(data => {
-            document.getElementById('resBudget').textContent = `$${data.min_budget} - $${data.max_budget} (Recommended: $${data.recommended_budget})`;
+            document.getElementById('resBudget').textContent = `₹${data.min_budget.toLocaleString()} - ₹${data.max_budget.toLocaleString()} (Recommended: ₹${data.recommended_budget.toLocaleString()})`;
             document.getElementById('resTimeline').textContent = `${data.min_days} - ${data.max_days} working days`;
             document.getElementById('estimateResult').classList.remove('hidden');
         })

@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Order #{{ order.id }} — {{ order.project.title }} — DevMarket{% endblock %}
+{% block title %}Order #{{ order.id }} — {{ order.project.title }} — SkillSphere{% endblock %}
 
 {% block content %}
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -107,7 +107,7 @@
                             <div class="mt-6 pt-5 border-t border-slate-100 bg-emerald-50/70 p-5 rounded-2xl border border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                                 <div>
                                     <h3 class="text-sm font-bold text-emerald-950">Satisfied with the deliverables?</h3>
-                                    <p class="text-xs text-emerald-800 mt-0.5">Approving will release the escrow payout of ${{ order.freelancer_payout }} to {{ order.freelancer.get_display_name }}.</p>
+                                    <p class="text-xs text-emerald-800 mt-0.5">Approving will release the escrow payout of ₹{{ order.freelancer_payout }} to {{ order.freelancer.get_display_name }}.</p>
                                 </div>
                                 <a href="{% url 'orders:order_approve' order_id=order.id %}" class="px-5 py-2.5 rounded-xl font-semibold text-xs text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm transition-colors flex-shrink-0">
                                     Approve & Release Payment
@@ -211,15 +211,15 @@
                 <div class="space-y-2.5 text-xs">
                     <div class="flex justify-between py-1.5 border-b border-slate-100">
                         <span class="text-slate-500">Gross Total:</span>
-                        <strong class="text-slate-900">${{ order.total_amount }}</strong>
+                        <strong class="text-slate-900">₹{{ order.total_amount }}</strong>
                     </div>
                     <div class="flex justify-between py-1.5 border-b border-slate-100">
                         <span class="text-slate-500">Platform Fee (10%):</span>
-                        <span class="text-slate-700 font-semibold">${{ order.platform_fee }}</span>
+                        <span class="text-slate-700 font-semibold">₹{{ order.platform_fee }}</span>
                     </div>
                     <div class="flex justify-between py-1.5">
                         <span class="text-slate-700 font-bold">Freelancer Payout:</span>
-                        <strong class="text-emerald-600 font-extrabold text-sm">${{ order.freelancer_payout }}</strong>
+                        <strong class="text-emerald-600 font-extrabold text-sm">₹{{ order.freelancer_payout }}</strong>
                     </div>
                 </div>
 

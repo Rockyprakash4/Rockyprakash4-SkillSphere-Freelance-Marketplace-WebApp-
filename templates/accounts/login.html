@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Sign In — DevMarket{% endblock %}
+{% block title %}Sign In — SkillSphere{% endblock %}
 
 {% block content %}
 <div class="min-h-[75vh] flex flex-col justify-center py-12 sm:px-6 lg:px-8 bg-slate-50">
@@ -9,7 +9,7 @@
             <div class="inline-flex w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-700 to-indigo-500 items-center justify-center text-white shadow-md shadow-brand-500/20 mb-3">
                 <i data-lucide="layers" class="w-6 h-6"></i>
             </div>
-            <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Sign in to DevMarket</h2>
+            <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Sign in to SkillSphere</h2>
             <p class="mt-2 text-sm text-slate-600">
                 Don't have an account yet?
                 <a href="{% url 'accounts:register' %}" class="font-semibold text-brand-600 hover:text-brand-500">Join now</a>
@@ -50,10 +50,10 @@
                 <div class="mt-6 pt-5 border-t border-slate-100">
                     <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2 text-center">Demo Fast-Logins</p>
                     <div class="grid grid-cols-2 gap-2 text-xs">
-                        <button type="button" onclick="document.getElementById('id_username').value='alex_client';document.getElementById('id_password').value='DevMarket2026!';" class="p-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-medium text-center">
+                        <button type="button" onclick="document.getElementById('id_username').value='alex_client';document.getElementById('id_password').value='SkillSphere2026!';" class="p-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-medium text-center">
                             Client (alex_client)
                         </button>
-                        <button type="button" onclick="document.getElementById('id_username').value='sarah_dev';document.getElementById('id_password').value='DevMarket2026!';" class="p-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-medium text-center">
+                        <button type="button" onclick="document.getElementById('id_username').value='sarah_dev';document.getElementById('id_password').value='SkillSphere2026!';" class="p-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-medium text-center">
                             Freelancer (sarah_dev)
                         </button>
                     </div>

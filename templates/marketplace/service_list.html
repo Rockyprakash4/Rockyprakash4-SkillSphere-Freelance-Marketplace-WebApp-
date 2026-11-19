@@ -42,7 +42,7 @@
                 </div>
 
                 <div class="flex items-center space-x-2">
-                    <input type="number" name="max_price" value="{{ max_price }}" placeholder="Max Price ($)"
+                    <input type="number" name="max_price" value="{{ max_price }}" placeholder="Max Price (₹)"
                            class="w-1/2 px-3 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
                     <button type="submit" class="w-1/2 inline-flex items-center justify-center space-x-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 transition-colors">
                         <i data-lucide="filter" class="w-3.5 h-3.5"></i>
@@ -138,7 +138,7 @@
                 <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
                     <div>
                         <span class="text-[10px] uppercase font-bold text-slate-400 block">Starting at</span>
-                        <span class="text-lg font-black text-slate-900">${{ s.price }}</span>
+                        <span class="text-lg font-black text-slate-900">₹{{ s.price }}</span>
                     </div>
                     <div class="flex items-center space-x-2">
                         <span class="text-[11px] text-slate-500 flex items-center">

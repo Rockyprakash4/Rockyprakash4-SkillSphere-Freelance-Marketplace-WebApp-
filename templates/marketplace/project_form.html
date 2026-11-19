@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}{{ action }} Project — DevMarket{% endblock %}
+{% block title %}{{ action }} Project — SkillSphere{% endblock %}
 
 {% block content %}
 <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -40,7 +40,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Budget ($ USD)</label>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Budget (₹ INR)</label>
                     {{ form.budget }}
                     {% if form.budget.errors %}<p class="mt-1 text-xs text-rose-600">{{ form.budget.errors.0 }}</p>{% endif %}
                 </div>

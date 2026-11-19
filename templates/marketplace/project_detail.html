@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}{{ project.title }} — DevMarket{% endblock %}
+{% block title %}{{ project.title }} — SkillSphere{% endblock %}
 
 {% block content %}
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -47,7 +47,7 @@
                 <div class="grid grid-cols-3 gap-4 py-4 my-6 bg-slate-50 rounded-2xl border border-slate-100 text-center">
                     <div>
                         <p class="text-xs text-slate-400 font-semibold uppercase">Budget</p>
-                        <p class="text-xl font-extrabold text-slate-900 mt-0.5">${{ project.budget }}</p>
+                        <p class="text-xl font-extrabold text-slate-900 mt-0.5">₹{{ project.budget }}</p>
                         <p class="text-[10px] text-slate-500">{{ project.get_project_type_display }}</p>
                     </div>
                     <div class="border-x border-slate-200">
@@ -127,7 +127,7 @@
                     <div class="mt-4 grid grid-cols-2 gap-4 text-xs">
                         <div>
                             <span class="text-slate-400">Your Bid:</span>
-                            <strong class="text-slate-900 font-bold block text-base mt-0.5">${{ user_proposal.proposed_price }}</strong>
+                            <strong class="text-slate-900 font-bold block text-base mt-0.5">₹{{ user_proposal.proposed_price }}</strong>
                         </div>
                         <div>
                             <span class="text-slate-400">Estimated Delivery:</span>
@@ -165,7 +165,7 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-semibold text-slate-700 mb-1">Your Total Bid ($ USD)</label>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Your Total Bid (₹ INR)</label>
                                 {{ proposal_form.proposed_price }}
                                 <p class="text-[11px] text-slate-400 mt-1">Platform fee: 10% on completion</p>
                             </div>
@@ -229,7 +229,7 @@
                     </div>
                     <div class="flex justify-between text-slate-600">
                         <span>Total Spent:</span>
-                        <strong class="text-slate-800">${{ project.client.profile.total_spent|default:"0.00" }}</strong>
+                        <strong class="text-slate-800">₹{{ project.client.profile.total_spent|default:"0.00" }}</strong>
                     </div>
                 </div>
             </div>
@@ -238,7 +238,7 @@
             <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-sm">
                 <div class="flex items-center space-x-2 text-emerald-400 text-xs font-bold uppercase tracking-wider">
                     <i data-lucide="shield-check" class="w-4 h-4"></i>
-                    <span>DevMarket Protection</span>
+                    <span>SkillSphere Protection</span>
                 </div>
                 <h3 class="text-sm font-bold mt-2">100% Mock Escrow Guarantee</h3>
                 <p class="text-xs text-slate-400 mt-2 leading-relaxed">

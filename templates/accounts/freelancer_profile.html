@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}{{ freelancer.get_display_name }} — DevMarket Profile{% endblock %}
+{% block title %}{{ freelancer.get_display_name }} — SkillSphere Profile{% endblock %}
 
 {% block content %}
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -52,7 +52,7 @@
             <!-- Rate & CTA -->
             <div class="flex flex-col items-center sm:items-end w-full sm:w-auto pt-4 sm:pt-0 border-t sm:border-0 border-slate-100">
                 <span class="text-3xl font-extrabold text-slate-900">
-                    ${{ profile.hourly_rate }}<span class="text-sm font-normal text-slate-500">/hr</span>
+                    ₹{{ profile.hourly_rate }}<span class="text-sm font-normal text-slate-500">/hr</span>
                 </span>
 
                 <div class="mt-4 flex items-center space-x-2 w-full sm:w-auto">
@@ -162,7 +162,7 @@
                     </div>
                     <div class="flex justify-between py-2 border-b border-slate-100">
                         <span class="text-slate-500">Total Earned:</span>
-                        <strong class="text-slate-800">${{ profile.total_earned }}</strong>
+                        <strong class="text-slate-800">₹{{ profile.total_earned }}</strong>
                     </div>
                     <div class="flex justify-between py-2 border-b border-slate-100">
                         <span class="text-slate-500">Projects Completed:</span>

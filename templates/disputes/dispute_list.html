@@ -43,7 +43,7 @@
                             <a href="{% url 'orders:order_detail' order_id=d.order.id %}" class="font-bold text-brand-600 hover:underline text-xs">
                                 {{ d.order.title|truncatechars:35 }}
                             </a>
-                            <span class="block text-[11px] text-slate-400">${{ d.order.total_amount }}</span>
+                            <span class="block text-[11px] text-slate-400">₹{{ d.order.total_amount }}</span>
                         </td>
                         <td class="px-6 py-4 text-xs text-slate-700">
                             <strong>{{ d.raised_by.get_display_name }}</strong>

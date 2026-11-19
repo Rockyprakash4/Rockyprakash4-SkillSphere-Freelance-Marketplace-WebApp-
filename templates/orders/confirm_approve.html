@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Approve Deliverables & Release Payout — DevMarket{% endblock %}
+{% block title %}Approve Deliverables & Release Payout — SkillSphere{% endblock %}
 
 {% block content %}
 <div class="max-w-md mx-auto px-4 py-16">
@@ -10,7 +10,7 @@
         </div>
         <h1 class="text-xl font-bold text-slate-900">Approve Deliverables?</h1>
         <p class="text-xs text-slate-500 mt-2 leading-relaxed">
-            By approving Order #{{ order.id }} for <strong>"{{ order.project.title }}"</strong>, the order will be marked complete and the escrow payout of <strong>${{ order.freelancer_payout }}</strong> will be released immediately to {{ order.freelancer.get_display_name }}.
+            By approving Order #{{ order.id }} for <strong>"{{ order.project.title }}"</strong>, the order will be marked complete and the escrow payout of <strong>₹{{ order.freelancer_payout }}</strong> will be released immediately to {{ order.freelancer.get_display_name }}.
         </p>
 
         <form method="POST" class="mt-6 flex flex-col gap-2">
