@@ -309,6 +309,7 @@ def estimate_project_budget_and_timeline(
     skills_count = len(skills_list) if skills_list else 3
 
     # Base base rates by category
+    # Baseline rates by category in INR (₹)
     base_budget_map = {
         "web-development": 350.0,
         "ai-machine-learning": 500.0,
@@ -316,9 +317,16 @@ def estimate_project_budget_and_timeline(
         "mobile-development": 400.0,
         "cybersecurity": 500.0,
         "ui-ux-design": 300.0,
+        "web-development": 25000.0,
+        "ai-machine-learning": 45000.0,
+        "cloud-devops": 35000.0,
+        "mobile-development": 30000.0,
+        "cybersecurity": 40000.0,
+        "ui-ux-design": 20000.0,
     }
     cat_key = category_name.lower().replace(" ", "-") if category_name else "web-development"
     base_cost = base_budget_map.get(cat_key, 350.0)
+    base_cost = base_budget_map.get(cat_key, 25000.0)
 
     # Complexity multipliers
     comp_multiplier = {

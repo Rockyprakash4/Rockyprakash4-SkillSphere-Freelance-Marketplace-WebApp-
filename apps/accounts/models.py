@@ -1,3 +1,4 @@
+
 from decimal import Decimal
 from django.db import models
 from django.contrib.auth.models import AbstractUser
@@ -57,60 +58,94 @@ class Profile(models.Model):
         VERIFIED = "verified", "Identity Verified"
         REJECTED = "rejected", "Verification Rejected"
 
-    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="profile")
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name="profile"
+    )
+
     headline = models.CharField(
         max_length=140,
         blank=True,
         default="",
         help_text="e.g. Senior Full-Stack Python & React Developer",
     )
+
     bio = models.TextField(blank=True, default="")
+
     skills = models.TextField(
         blank=True,
         default="",
         help_text="Comma-separated list of skills (e.g. Python, Django, React, MongoDB)",
     )
+
     experience_level = models.CharField(
         max_length=20,
         choices=ExperienceLevel.choices,
         default=ExperienceLevel.INTERMEDIATE,
     )
+
     hourly_rate = models.DecimalField(
-        max_digits=10, decimal_places=2, default=0.00, help_text="USD hourly rate"
+        max_digits=10,
+        decimal_places=2,
+        default=0.00,
+        help_text="INR hourly rate (₹)",
     )
+
     availability = models.CharField(
         max_length=20,
         choices=Availability.choices,
         default=Availability.FULL_TIME,
     )
+
     portfolio_website = models.URLField(blank=True, null=True)
     github_url = models.URLField(blank=True, null=True)
     linkedin_url = models.URLField(blank=True, null=True)
+
     resume = models.FileField(upload_to="resumes/", blank=True, null=True)
     resume_text = models.TextField(blank=True, default="")
+
     verification_status = models.CharField(
         max_length=20,
         choices=VerificationStatus.choices,
         default=VerificationStatus.UNVERIFIED,
     )
+
     verification_document = models.FileField(
         upload_to="verifications/", blank=True, null=True
     )
+
     ai_profile_score = models.PositiveSmallIntegerField(
-        default=50, help_text="AI evaluated profile completeness score (0-100)"
+        default=50,
+        help_text="AI evaluated profile completeness score (0-100)"
     )
+
     ai_suggestions = models.TextField(
         blank=True,
         default="",
         help_text="AI recommendations for profile and skill improvements",
     )
+
     saved_freelancers = models.ManyToManyField(
-        User, related_name="shortlisted_by", blank=True
+        User,
+        related_name="shortlisted_by",
+        blank=True
     )
+
     rating = models.FloatField(default=0.0)
     reviews_count = models.PositiveIntegerField(default=0)
-    total_earned = models.DecimalField(max_digits=12, decimal_places=2, default=Decimal("0.00"))
-    total_spent = models.DecimalField(max_digits=12, decimal_places=2, default=Decimal("0.00"))
+
+    total_earned = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        default=Decimal("0.00")
+    )
+
+    total_spent = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        default=Decimal("0.00")
+    )
 
     def __str__(self):
         return f"{self.user.username}'s Profile"

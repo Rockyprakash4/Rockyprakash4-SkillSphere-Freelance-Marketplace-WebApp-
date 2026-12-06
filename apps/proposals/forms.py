@@ -10,6 +10,7 @@ class ProposalForm(forms.ModelForm):
             "proposed_price": forms.NumberInput(
                 attrs={
                     "class": "w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-brand-500 text-sm",
+                    "placeholder": "Your total bid in USD",
                     "placeholder": "Your total bid in INR (₹)",
                 }
             ),

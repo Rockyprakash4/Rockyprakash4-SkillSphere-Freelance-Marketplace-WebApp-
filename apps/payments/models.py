@@ -20,7 +20,11 @@ class Payment(models.Model):
         on_delete=models.CASCADE,
         related_name="payments_made",
     )
-    amount = models.DecimalField(max_digits=10, decimal_places=2, help_text="Total amount in INR (₹)")
+    amount = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        help_text="Total amount in INR (₹)",
+    )
     platform_fee = models.DecimalField(
         max_digits=10, decimal_places=2, default=0.00, help_text="Platform commission (10%)"
     )
@@ -29,7 +33,8 @@ class Payment(models.Model):
     )
     currency = models.CharField(max_length=10, default="INR")
     payment_method = models.CharField(
-        max_length=50, default="SkillSphere Safe Mock Escrow"
+        max_length=50,
+        default="DevMarket Safe Mock Escrow",
     )
     transaction_id = models.CharField(max_length=100, unique=True, blank=True)
     status = models.CharField(
@@ -42,6 +47,7 @@ class Payment(models.Model):
         ordering = ["-created_at"]
 
     def __str__(self):
+        return f"Payment #{self.transaction_id} (${self.amount}) - {self.status}"
         return f"Payment #{self.transaction_id} (₹{self.amount}) - {self.status}"
 
     def save(self, *args, **kwargs):

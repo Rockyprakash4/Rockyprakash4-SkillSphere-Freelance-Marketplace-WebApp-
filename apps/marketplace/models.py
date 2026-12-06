@@ -62,7 +62,10 @@ class Project(models.Model):
         help_text="Comma-separated required skills e.g. Python, Django, React, MongoDB"
     )
     budget = models.DecimalField(
-        max_digits=12, decimal_places=2, default=5000.00, help_text="Budget in INR (₹)"
+        max_digits=12,
+        decimal_places=2,
+        default=5000.00,
+        help_text="Budget in INR (₹)",
     )
     deadline = models.DateField(null=True, blank=True)
     project_type = models.CharField(
@@ -126,7 +129,10 @@ class Service(models.Model):
         help_text="Detailed description of what deliverables and revisions are included"
     )
     price = models.DecimalField(
-        max_digits=12, decimal_places=2, default=5000.00, help_text="Price in INR (₹)"
+        max_digits=12,
+        decimal_places=2,
+        default=5000.00,
+        help_text="Price in INR (₹)",
     )
     delivery_time_days = models.PositiveIntegerField(
         default=3, help_text="Expected delivery time in days"
