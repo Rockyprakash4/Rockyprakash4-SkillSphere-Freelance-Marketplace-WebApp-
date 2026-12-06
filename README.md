@@ -1,278 +1,137 @@
-# \# DevMarket – Freelance Marketplace Platform
+# SkillSphere – Freelance Marketplace Web Application
+
+## About the Project
+
+SkillSphere is an AI-powered freelance marketplace web application designed to connect clients and freelancers through a collaborative digital platform. It provides opportunities for clients to find skilled professionals and for freelancers to showcase their expertise, manage projects, and grow their careers.
+
+The platform aims to simplify freelance collaboration through project management, skill-based matching, service listings, and communication features.
+
+## Features
+
+- User Registration and Login
+- Role-Based Access Control
+- Client and Freelancer Profiles
+- Skills and Portfolio Management
+- Project Posting and Management
+- Freelancer Search and Filtering
+- Service Listings
+- Project Requests and Order Management
+- Messaging and Notifications
+- Reviews and Ratings
+- Admin Dashboard
+- AI-Based Freelancer Matching (Planned Enhancement)
 
-# 
+## User Roles
 
-# \*\*DevMarket\*\* is a web-based freelance marketplace platform that connects clients with skilled freelancers. It allows clients to post projects, receive proposals, hire freelancers, manage orders, and handle payments through a centralized platform.
+### 1. Client
+- Create and manage projects.
+- Search and hire freelancers.
+- Request freelance services.
+- Review completed projects.
 
-# 
+### 2. Freelancer
+- Create professional profiles.
+- Showcase skills and portfolios.
+- Browse available projects.
+- Manage project requests and orders.
 
-# \## 🚀 Features
+### 3. Administrator
+- Manage users and platform activities.
+- Monitor projects and services.
+- Handle reports and disputes.
 
-# 
+## Technology Stack
 
-# \- \*\*User Authentication:\*\* User registration, login, and profile management.
+| Technology | Purpose |
+|---|---|
+| Python | Backend Programming |
+| Django | Web Framework |
+| HTML | Web Page Structure |
+| CSS | Styling |
+| JavaScript | Frontend Functionality |
+| PostgreSQL | Database |
+| Git & GitHub | Version Control |
 
-# \- \*\*Freelancer Profiles:\*\* Browse freelancers and explore their profiles.
+## Project Structure
 
-# \- \*\*Project Marketplace:\*\* Clients can post, browse, and manage freelance projects.
+```text
+SkillSphere/
+│
+├── apps/
+│   ├── accounts/
+│   ├── marketplace/
+│   └── ...
+│
+├── config/
+├── templates/
+├── static/
+├── manage.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
-# \- \*\*Proposal Management:\*\* Freelancers can submit proposals for available projects.
+*Note: Update this structure to match the actual project folders.*
 
-# \- \*\*Messaging System:\*\* Communication between clients and freelancers.
+## Installation and Setup
 
-# \- \*\*Notifications:\*\* Stay updated with important platform activities.
+### 1. Clone the Repository
 
-# \- \*\*Order Management:\*\* Manage freelance orders and project progress.
+```bash
+git clone https://github.com/YOUR-USERNAME/SkillSphere-Freelance-Marketplace-WebApp.git
+```
 
-# \- \*\*Payment Management:\*\* Track payment information and transactions.
+### 2. Navigate to the Project
 
-# \- \*\*Reviews \& Ratings:\*\* Share feedback and build trust within the marketplace.
+```bash
+cd SkillSphere-Freelance-Marketplace-WebApp
+```
 
-# \- \*\*Dashboard:\*\* Access relevant project and account information.
+### 3. Create a Virtual Environment
 
-# 
+```bash
+python -m venv venv
+```
 
-# \## 🛠️ Technologies Used
+### 4. Activate the Environment
 
-# 
+Windows:
 
-# | Technology | Purpose |
+```bash
+venv\Scripts\activate
+```
 
-# |---|---|
+### 5. Install Dependencies
 
-# | Python | Backend programming |
+```bash
+pip install -r requirements.txt
+```
 
-# | Django | Web framework |
+### 6. Apply Database Migrations
 
-# | MongoDB | Database |
+```bash
+python manage.py migrate
+```
 
-# | HTML5 | Page structure |
+### 7. Start the Development Server
 
-# | CSS3 | Styling |
+```bash
+python manage.py runserver
+```
 
-# | JavaScript | Frontend interactions |
+Open your browser:
 
-# | Tailwind CSS | UI styling |
+http://127.0.0.1:8000/
 
-# | Git \& GitHub | Version control |
+## Future Enhancements
 
-# 
+- AI-Powered Freelancer Recommendation System
+- Skill Analysis and Profile Evaluation
+- Project Budget and Timeline Estimation
+- Secure Online Payment Integration
+- Advanced Analytics and Reporting
+- Improved Real-Time Communication
 
-# \## 📁 Project Structure
+## License
 
-# 
-
-# ```text
-
-# DevMarket/
-
-# │
-
-# ├── apps/
-
-# │   ├── accounts/
-
-# │   ├── core/
-
-# │   ├── marketplace/
-
-# │   ├── messaging/
-
-# │   ├── notifications/
-
-# │   ├── orders/
-
-# │   ├── payments/
-
-# │   ├── proposals/
-
-# │   └── reviews/
-
-# │
-
-# ├── devmarket/
-
-# │   ├── settings.py
-
-# │   ├── urls.py
-
-# │   ├── asgi.py
-
-# │   └── wsgi.py
-
-# │
-
-# ├── static/
-
-# │   └── css/
-
-# │
-
-# ├── templates/
-
-# │
-
-# ├── manage.py
-
-# ├── requirements.txt
-
-# ├── package.json
-
-# ├── package-lock.json
-
-# ├── tailwind.config.js
-
-# ├── .env.example
-
-# └── README.md
-
-# ```
-
-# 
-
-# \## ⚙️ Installation \& Setup
-
-# 
-
-# \### 1. Clone the repository
-
-# 
-
-# ```bash
-
-# git clone https://github.com/Rockyprakash4/FreeMarket.git
-
-# cd FreeMarket
-
-# ```
-
-# 
-
-# \### 2. Create a virtual environment
-
-# 
-
-# ```bash
-
-# py -m venv venv
-
-# ```
-
-# 
-
-# \### 3. Activate the virtual environment
-
-# 
-
-# \*\*Windows PowerShell:\*\*
-
-# 
-
-# ```powershell
-
-# .\\venv\\Scripts\\Activate.ps1
-
-# ```
-
-# 
-
-# \### 4. Install Python dependencies
-
-# 
-
-# ```bash
-
-# py -m pip install -r requirements.txt
-
-# ```
-
-# 
-
-# \### 5. Install frontend dependencies
-
-# 
-
-# ```bash
-
-# npm install
-
-# ```
-
-# 
-
-# \### 6. Configure environment variables
-
-# 
-
-# Create a `.env` file using `.env.example` as a reference.
-
-# 
-
-# Configure your database connection, secret key, and other required settings.
-
-# 
-
-# \### 7. Run database migrations
-
-# 
-
-# ```bash
-
-# py manage.py migrate
-
-# ```
-
-# 
-
-# \### 8. Start the development server
-
-# 
-
-# ```bash
-
-# py manage.py runserver
-
-# ```
-
-# 
-
-# Open your browser:
-
-# 
-
-# ```text
-
-# http://127.0.0.1:8000/
-
-# ```
-
-# 
-
-# \## 🎯 Project Objective
-
-# 
-
-# The main objective of DevMarket is to simplify the freelancing process by providing a centralized platform where clients and freelancers can connect, collaborate, manage projects, communicate, and handle transactions.
-
-# 
-
-# \## 👨‍💻 Developer
-
-# 
-
-# \*\*Ram Prakash\*\*
-
-# 
-
-# \- GitHub: \[Rockyprakash4](https://github.com/Rockyprakash4)
-
-# \- Project Repository: \[FreeMarket](https://github.com/Rockyprakash4/FreeMarket)
-
-# 
-
-# \---
-
-# 
-
-# \*Developed as a freelance project using Django and modern web technologies.\*
-
+This project is licensed under the MIT License.
