@@ -1,0 +1,323 @@
+{% extends 'base.html' %}
+
+{% block title %}SkillSphere — Bridging Skills. Building Opportunities.{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative bg-gradient-to-b from-brand-50/70 via-white to-slate-50 pt-16 pb-20 border-b border-slate-200/80 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto">
+            <!-- Pill Announcement -->
+            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-brand-100/80 border border-brand-200 text-brand-900 text-xs font-bold mb-6 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
+                <span>AI-Enabled Digital Freelance Marketplace</span>
+            </div>
+
+            <!-- Headline -->
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-tight">
+                Bridging Skills. <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600">Building Opportunities.</span>
+            </h1>
+
+            <p class="mt-6 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
+                Discover pre-vetted engineers, intelligent AI talent matching, and secure milestone escrow. From one-click service gigs to complex software contracts.
+            </p>
+
+            <!-- Search Form -->
+            <div class="mt-8 max-w-2xl mx-auto">
+                <form action="{% url 'marketplace:project_list' %}" method="GET" class="relative flex items-center shadow-lg rounded-2xl bg-white border border-slate-200 p-2">
+                    <i data-lucide="search" class="w-5 h-5 text-slate-400 ml-3"></i>
+                    <input type="text" name="q" placeholder="Search projects or services (e.g. Next.js, Django, Kubernetes, LLM)..."
+                           class="w-full px-4 py-2.5 text-xs sm:text-sm bg-transparent border-0 focus:outline-none focus:ring-0 text-slate-800 placeholder-slate-400">
+                    <button type="submit" class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-brand-600 hover:bg-brand-700 transition-colors shadow-sm">
+                        Find Opportunities
+                    </button>
+                </form>
+
+                <!-- Quick Tags -->
+                <div class="mt-3 flex flex-wrap items-center justify-center gap-1.5 text-xs text-slate-500">
+                    <span class="font-medium text-slate-400">Popular:</span>
+                    <a href="{% url 'marketplace:project_list' %}?skill=Python" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-brand-50 hover:text-brand-600 transition-colors font-medium">Python</a>
+                    <a href="{% url 'marketplace:project_list' %}?skill=React" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-brand-50 hover:text-brand-600 transition-colors font-medium">React</a>
+                    <a href="{% url 'marketplace:project_list' %}?skill=Django" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-brand-50 hover:text-brand-600 transition-colors font-medium">Django</a>
+                    <a href="{% url 'marketplace:project_list' %}?skill=Kubernetes" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-brand-50 hover:text-brand-600 transition-colors font-medium">Kubernetes</a>
+                    <a href="{% url 'marketplace:project_list' %}?skill=LLM" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-brand-50 hover:text-brand-600 transition-colors font-medium">AI & LLM</a>
+                </div>
+            </div>
+
+            <!-- Call to Actions -->
+            <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="{% url 'marketplace:project_list' %}" class="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-white bg-slate-900 hover:bg-slate-800 shadow-sm transition-all duration-150 flex items-center justify-center space-x-2">
+                    <i data-lucide="compass" class="w-4 h-4"></i>
+                    <span>Explore Open Projects</span>
+                </a>
+                <a href="{% url 'marketplace:service_list' %}" class="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-xs sm:text-sm text-brand-700 bg-brand-50 border border-brand-200 hover:bg-brand-100 transition-all duration-150 flex items-center justify-center space-x-2">
+                    <i data-lucide="layers" class="w-4 h-4"></i>
+                    <span>Browse Ready Services</span>
+                </a>
+            </div>
+
+            <!-- Live Platform Metrics -->
+            <div class="mt-14 pt-8 border-t border-slate-200/60 grid grid-cols-4 gap-4 max-w-2xl mx-auto">
+                <div>
+                    <p class="text-2xl font-extrabold text-slate-900">{{ stats.projects_count }}</p>
+                    <p class="text-[11px] text-slate-500 font-medium mt-0.5">Projects Posted</p>
+                </div>
+                <div>
+                    <p class="text-2xl font-extrabold text-slate-900">{{ stats.services_count }}</p>
+                    <p class="text-[11px] text-slate-500 font-medium mt-0.5">Active Services</p>
+                </div>
+                <div>
+                    <p class="text-2xl font-extrabold text-slate-900">{{ stats.freelancers_count }}</p>
+                    <p class="text-[11px] text-slate-500 font-medium mt-0.5">Vetted Talent</p>
+                </div>
+                <div>
+                    <p class="text-2xl font-extrabold text-emerald-600">10%</p>
+                    <p class="text-[11px] text-slate-500 font-medium mt-0.5">Fair Escrow Fee</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Interactive AI Budget Estimator Widget Section -->
+<section class="py-12 bg-indigo-900 text-white border-b border-indigo-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-gradient-to-r from-indigo-800 to-brand-900 rounded-3xl p-6 sm:p-10 border border-indigo-700/60 shadow-xl">
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+                <div class="max-w-xl">
+                    <div class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-indigo-500/30 text-indigo-200 text-xs font-bold mb-3">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
+                        <span>AI Scope & Cost Intelligence</span>
+                    </div>
+                    <h2 class="text-2xl font-extrabold text-white">Smart Project Budget Estimator</h2>
+                    <p class="text-xs text-indigo-200 mt-2 leading-relaxed">
+                        Planning a software build? Our algorithmic model estimates fair market budget and timeline based on technology stack complexity and scope requirements.
+                    </p>
+                </div>
+
+                <!-- Estimator Input Controls -->
+                <div class="w-full lg:w-auto flex-1 max-w-lg bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/10 space-y-3">
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div>
+                            <label class="block text-[11px] text-indigo-200 font-semibold mb-1">Category</label>
+                            <select id="estimatorCategory" class="w-full px-3 py-1.5 rounded-lg bg-slate-900/80 border border-indigo-400/30 text-white text-xs">
+                                <option value="web-development">Web Development</option>
+                                <option value="ai-machine-learning">AI & Machine Learning</option>
+                                <option value="cloud-devops">Cloud & DevOps</option>
+                                <option value="mobile-development">Mobile Apps</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-indigo-200 font-semibold mb-1">Complexity</label>
+                            <select id="estimatorComplexity" class="w-full px-3 py-1.5 rounded-lg bg-slate-900/80 border border-indigo-400/30 text-white text-xs">
+                                <option value="entry">Standard / Entry</option>
+                                <option value="intermediate" selected>Custom / Intermediate</option>
+                                <option value="expert">High Scale / Expert</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] text-indigo-200 font-semibold mb-1">Technologies (comma-separated)</label>
+                        <input type="text" id="estimatorSkills" value="Python, Django, React, PostgreSQL"
+                               class="w-full px-3 py-1.5 rounded-lg bg-slate-900/80 border border-indigo-400/30 text-white text-xs">
+                    </div>
+
+                    <button type="button" onclick="calculateAIEstimate()" class="w-full py-2 rounded-xl text-xs font-bold text-slate-900 bg-amber-400 hover:bg-amber-300 transition-colors shadow-sm flex items-center justify-center space-x-1.5">
+                        <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+                        <span>Calculate AI Scope & Price</span>
+                    </button>
+
+                    <!-- Results output -->
+                    <div id="estimateResult" class="hidden pt-3 border-t border-white/10 text-xs">
+                        <div class="flex justify-between items-center text-white">
+                            <span>Estimated Budget:</span>
+                            <span class="font-extrabold text-amber-300 text-sm" id="resBudget">₹25,000 - ₹50,000</span>
+                        </div>
+                        <div class="flex justify-between items-center text-indigo-200 mt-1">
+                            <span>Expected Delivery:</span>
+                            <span class="font-bold text-white" id="resTimeline">10 - 15 days</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Ready Freelance Services Section -->
+<section class="py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-end mb-8">
+            <div>
+                <h2 class="text-2xl font-black text-slate-900 tracking-tight">Popular Technical Services</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">Pre-packaged engineering deliverables with upfront pricing and clear turnaround.</p>
+            </div>
+            <a href="{% url 'marketplace:service_list' %}" class="flex items-center space-x-1 text-xs sm:text-sm font-bold text-brand-600 hover:text-brand-700">
+                <span>View all services</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% for s in featured_services %}
+                <div class="bg-white rounded-2xl border border-slate-200 hover:border-brand-500 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between p-5">
+                    <div>
+                        <div class="flex items-center space-x-2 text-xs text-slate-400 mb-2">
+                            <span>{{ s.category.name|default:"Software" }}</span>
+                            <span>•</span>
+                            <span>{{ s.delivery_time_days }}d delivery</span>
+                        </div>
+
+                        <h3 class="text-sm font-bold text-slate-900 leading-snug line-clamp-2 hover:text-brand-600">
+                            <a href="{% url 'marketplace:service_detail' service_id=s.id %}">
+                                {{ s.title }}
+                            </a>
+                        </h3>
+
+                        <p class="text-xs text-slate-500 mt-2 line-clamp-2">{{ s.description }}</p>
+
+                        <div class="mt-3 flex flex-wrap gap-1">
+                            {% for tech in s.get_tech_list|slice:":3" %}
+                                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-semibold">{{ tech }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs text-slate-500">Starting at <strong class="text-sm font-extrabold text-slate-900">₹{{ s.price }}</strong></span>
+                        <a href="{% url 'marketplace:service_detail' service_id=s.id %}" class="text-xs font-bold text-brand-600 hover:underline">
+                            Details &rarr;
+                        </a>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="text-xs text-slate-400 col-span-4 text-center py-6">No services published yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Projects Section -->
+<section class="py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-end mb-8">
+            <div>
+                <h2 class="text-2xl font-black text-slate-900 tracking-tight">Open Software Projects</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">Real technical contracts with verified budgets accepting proposals.</p>
+            </div>
+            <a href="{% url 'marketplace:project_list' %}" class="flex items-center space-x-1 text-xs sm:text-sm font-bold text-brand-600 hover:text-brand-700">
+                <span>View all projects</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for project in featured_projects %}
+                <div class="flex flex-col justify-between p-6 bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow duration-200">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700">
+                                {{ project.category.name|default:"Software" }}
+                            </span>
+                            <span class="text-lg font-bold text-slate-900">₹{{ project.budget }}</span>
+                        </div>
+
+                        <h3 class="text-base font-bold text-slate-900 leading-snug line-clamp-2 hover:text-brand-600 transition-colors">
+                            <a href="{% url 'marketplace:project_detail' project_id=project.id %}">
+                                {{ project.title }}
+                            </a>
+                        </h3>
+
+                        <p class="mt-2 text-xs text-slate-600 line-clamp-3 leading-relaxed">
+                            {{ project.description }}
+                        </p>
+
+                        <div class="mt-4 flex flex-wrap gap-1.5">
+                            {% for skill in project.get_skills_list|slice:":4" %}
+                                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-medium">
+                                    {{ skill }}
+                                </span>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                        <span class="flex items-center space-x-1">
+                            <i data-lucide="file-text" class="w-3.5 h-3.5 text-slate-400"></i>
+                            <span>{{ project.proposals_count }} proposals</span>
+                        </span>
+
+                        <a href="{% url 'marketplace:project_detail' project_id=project.id %}" class="font-bold text-brand-600 hover:text-brand-700 inline-flex items-center space-x-1">
+                            <span>Details</span>
+                            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- How SkillSphere Works -->
+<section class="py-16 bg-slate-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <h2 class="text-2xl sm:text-3xl font-black tracking-tight">The SkillSphere Lifecycle</h2>
+            <p class="mt-2 text-xs sm:text-sm text-slate-400">Intelligent discovery, milestone escrow, and verified code delivery</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="p-6 bg-slate-800/80 rounded-2xl border border-slate-700/80">
+                <span class="text-3xl font-black text-brand-400">01</span>
+                <h3 class="text-sm font-bold text-white mt-3">Post or Browse</h3>
+                <p class="mt-2 text-xs text-slate-400 leading-relaxed">
+                    Clients publish technical requirements; freelancers publish fixed-scope service gigs.
+                </p>
+            </div>
+
+            <div class="p-6 bg-slate-800/80 rounded-2xl border border-slate-700/80">
+                <span class="text-3xl font-black text-brand-400">02</span>
+                <h3 class="text-sm font-bold text-white mt-3">AI Talent Matching</h3>
+                <p class="mt-2 text-xs text-slate-400 leading-relaxed">
+                    Our AI engine scores candidates based on tech taxonomy overlap, track record, and rate alignment.
+                </p>
+            </div>
+
+            <div class="p-6 bg-slate-800/80 rounded-2xl border border-slate-700/80">
+                <span class="text-3xl font-black text-brand-400">03</span>
+                <h3 class="text-sm font-bold text-white mt-3">Milestone Escrow Lock</h3>
+                <p class="mt-2 text-xs text-slate-400 leading-relaxed">
+                    Funds are secured in safe escrow before development commences, with a standard 10% platform fee.
+                </p>
+            </div>
+
+            <div class="p-6 bg-slate-800/80 rounded-2xl border border-slate-700/80">
+                <span class="text-3xl font-black text-brand-400">04</span>
+                <h3 class="text-sm font-bold text-white mt-3">Approval & Release</h3>
+                <p class="mt-2 text-xs text-slate-400 leading-relaxed">
+                    Deliverables undergo client inspection. Upon approval, funds are disbursed with dispute protection.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+function calculateAIEstimate() {
+    const cat = document.getElementById('estimatorCategory').value;
+    const comp = document.getElementById('estimatorComplexity').value;
+    const skills = document.getElementById('estimatorSkills').value;
+
+    fetch(`/api/ai/estimate-budget/?category=${encodeURIComponent(cat)}&complexity=${encodeURIComponent(comp)}&skills=${encodeURIComponent(skills)}`)
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById('resBudget').textContent = `₹${data.min_budget.toLocaleString()} - ₹${data.max_budget.toLocaleString()} (Recommended: ₹${data.recommended_budget.toLocaleString()})`;
+            document.getElementById('resTimeline').textContent = `${data.min_days} - ${data.max_days} working days`;
+            document.getElementById('estimateResult').classList.remove('hidden');
+        })
+        .catch(err => console.error(err));
+}
+</script>
+{% endblock %}
